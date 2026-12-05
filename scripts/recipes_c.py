@@ -12,6 +12,88 @@ Common helpers as shell snippets:
 AUTOGEN = 'test -x configure || autoreconf -fi'
 STATIC = '-static'
 
+# ---- wireshark ------------------------------------------------------------
+# Needs a newer Alpine than the default base: its glib/libxml2/cmake.
+_WS_ALPINE_VER = "3.25"
+_WS_ALPINE = f"alpine:{_WS_ALPINE_VER}"
+_WS_SYSROOT = "/arm"
+_WS_ARM_TC = "-DCMAKE_TOOLCHAIN_FILE=/src/arm-toolchain.cmake"
+
+# rawshark, dftest and sharkd are left out: each embeds all of libwireshark
+# (~150 MB before packing), and sharkd also needs speexdsp.
+_WS_BINS = ["tshark", "dumpcap", "editcap", "mergecap", "capinfos", "captype",
+            "text2pcap", "randpkt", "reordercap"]
+
+_WS_LIBS = ["glib-dev", "glib-static", "gettext-static", "libffi-dev",
+            "pcre2-dev", "pcre2-static", "zlib-dev", "zlib-static",
+            "util-linux-static", "libeconf-static",
+            "libgcrypt-dev", "libgcrypt-static", "libgpg-error-dev", "libgpg-error-static",
+            "libxml2-dev", "libxml2-static", "xz-static",
+            "libpcap-dev", "libcap-dev", "libcap-static", "libnl3-dev", "libnl3-static",
+            "lua5.4-dev"]
+
+# Built from source for both arches: (name, tarball, cmake dir, flags).
+# c-ares is shared-only in Alpine. The rest ship as GCC-LTO objects, which
+# clang cannot link for ARM.
+_GH = "https://github.com"
+_WS_SRC_DEPS = [
+    ("c-ares", f"{_GH}/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz", ".",
+     "-DCARES_STATIC=ON -DCARES_SHARED=OFF -DCARES_BUILD_TOOLS=OFF"),
+    ("lz4", f"{_GH}/lz4/lz4/releases/download/v1.10.0/lz4-1.10.0.tar.gz", "build/cmake",
+     "-DBUILD_STATIC_LIBS=ON -DLZ4_BUILD_CLI=OFF"),
+    ("zstd", f"{_GH}/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz", "build/cmake",
+     "-DZSTD_BUILD_SHARED=OFF -DZSTD_BUILD_STATIC=ON -DZSTD_BUILD_PROGRAMS=OFF"),
+    ("brotli", f"{_GH}/google/brotli/archive/refs/tags/v1.2.1.tar.gz", ".",
+     "-DBROTLI_BUILD_TOOLS=OFF"),
+    ("snappy", f"{_GH}/google/snappy/archive/refs/tags/1.2.2.tar.gz", ".",
+     "-DSNAPPY_BUILD_TESTS=OFF -DSNAPPY_BUILD_BENCHMARKS=OFF"),
+    ("nghttp2", f"{_GH}/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.gz", ".",
+     "-DENABLE_LIB_ONLY=ON -DBUILD_STATIC_LIBS=ON -DENABLE_DOC=OFF"),
+]
+
+# Static libs name no dependencies of their own, so the ones wireshark's
+# find modules miss are appended to every link: libxml2 -> lzma,
+# brotlidec -> brotlicommon, snappy -> libstdc++.
+_WS_EXTRA_LIBS = "-lbrotlicommon -llzma -lstdc++"
+
+_WS_OFF = ["BUILD_wireshark", "BUILD_stratoshark", "BUILD_sharkd", "BUILD_rawshark",
+           "BUILD_dftest", "BUILD_androiddump", "BUILD_sshdump", "BUILD_ciscodump",
+           "BUILD_dpauxmon", "BUILD_randpktdump", "BUILD_wifidump", "BUILD_udpdump",
+           "BUILD_sdjournal", "BUILD_mmdbresolve", "BUILD_dcerpcidl2wrs",
+           "BUILD_SHARED_LIBS", "ENABLE_PLUGINS",
+           # no static build of these in Alpine
+           "ENABLE_GNUTLS", "ENABLE_KERBEROS", "ENABLE_LIBSSH", "ENABLE_SMI", "ENABLE_SINSP"]
+
+
+def _ws_cmake(builddir, extra):
+    off = " ".join(f"-D{o}=OFF" for o in _WS_OFF)
+    return (f"cmake -B {builddir} -G Ninja -DCMAKE_BUILD_TYPE=Release -DUSE_STATIC=ON {off} "
+            f'-DCMAKE_C_STANDARD_LIBRARIES="{_WS_EXTRA_LIBS}" '
+            f'-DCMAKE_CXX_STANDARD_LIBRARIES="{_WS_EXTRA_LIBS}" {extra}')
+
+
+def _ws_fetch_deps():
+    return " && ".join(
+        f"mkdir -p /deps/{n} && curl -fsSL --retry 3 {url} | tar xz -C /deps/{n} --strip-components=1"
+        for n, url, _, _ in _WS_SRC_DEPS)
+
+
+def _ws_build_deps(prefix, tag, toolchain=""):
+    """Build and install every source dep as a PIC static lib under prefix."""
+    common = ("-G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF "
+              "-DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_INSTALL_LIBDIR=lib "
+              f"-DCMAKE_INSTALL_PREFIX={prefix} {toolchain}")
+    return " && ".join(
+        f"cmake -S /deps/{n}/{sub} -B /deps/{n}/b-{tag} {common} {flags} "
+        f"&& cmake --build /deps/{n}/b-{tag} && cmake --install /deps/{n}/b-{tag}"
+        for n, _, sub, flags in _WS_SRC_DEPS)
+
+
+def _ws_collect(builddir, out):
+    return f"cp {' '.join(f'{builddir}/run/{b}' for b in _WS_BINS)} {out}/"
+
+
+
 RECIPES = {
     # ------------------------------------------------------------- simple --
     "dh": dict(
@@ -438,27 +520,41 @@ RECIPES = {
         # -DBUILD_SHARED_LIBS='OFF' patch or ship dynamic w/ bundled libs
 "wireshark": dict(
         lang="cxx",
-        slug="wireshark/wireshark", tag_prefix="v",
-        bins=[("tshark", ""), ("dumpcap", ""), ("editcap", ""), ("mergecap", ""),
-              ("capinfos", ""), ("captype", ""), ("rawshark", ""), ("text2pcap", ""),
-              ("randpkt", ""), ("reordercap", ""), ("sharkd", ""), ("dftest", ""),
-              ("tfshark", "")],
-        pkgs=["cmake", "ninja", "perl", "flex", "glib-dev", "glib-static", "libgcrypt-dev",
-              "libgcrypt-static", "c-ares-dev", "libxml2-dev", "libssh-dev", "libpcap-dev",
-              "pcre2-dev", "zlib-static", "speexdsp-dev"],
-        # DISABLED in tools.yaml: static 4.x on musl is infeasible -- alpine
-        # ships no static c-ares/gnutls/krb5, and even Alpine builds it dynamic.
-        # The repo keeps its hand-built static 2.6.17 binaries.
-        build=["cmake -B build -G Ninja -DBUILD_wireshark=OFF -DBUILD_qtapps=OFF "
-               "-DENABLE_STATIC=ON -DENABLE_PCAP=OFF -DZLIB_INCLUDE_DIR=/usr/include "
-               "-DZLIB_LIBRARY=/lib/libz.a -DCMAKE_BUILD_TYPE=Release "
-               "-DCMAKE_EXE_LINKER_FLAGS=-static", "cmake --build build -j$(nproc)",
-               "find build -maxdepth 4 -name tshark -type f -exec cp {} /tmp/out/ \\; 2>/dev/null || true",
-               "for f in tshark dumpcap editcap mergecap capinfos captype rawshark "
-               "text2pcap randpkt reordercap sharkd dftest tfshark; do "
-               "find build -name $f -type f -exec cp {} /tmp/out/ \\; 2>/dev/null || echo missing-$f; done; "
-               "ls /tmp/out/"],
-        experimental=True, arm=False,
+        base_image=_WS_ALPINE,
+        tarball="https://www.wireshark.org/download/src/wireshark-{v}.tar.xz",
+        bins=[(b, "") for b in _WS_BINS],
+        pkgs=["cmake", "samurai", "perl", "python3", "flex", "pkgconf", "file",
+              "clang", "lld"] + _WS_LIBS,
+        files=["arm-toolchain.cmake"],
+        build=[_ws_fetch_deps(),
+               _ws_build_deps("/usr", "x64"),
+               _ws_cmake("build", '-DCMAKE_EXE_LINKER_FLAGS=-static'),
+               "cmake --build build",
+               _ws_collect("build", "/tmp/out")],
+        # ARM is cross-compiled by clang against an armv7 Alpine sysroot:
+        #
+        #   x64 container                     /arm (apk --arch armv7)
+        #   clang --target=armv7 --sysroot ->  musl, libgcc, the same .a set
+        #
+        # so both arches link the identical library versions, and nothing
+        # runs under emulation.
+        arm_build=[
+            f"apk add --no-cache --root {_WS_SYSROOT} --arch armv7 --initdb --no-scripts "
+            "--keys-dir /usr/share/apk/keys/armv7 "
+            f"-X https://dl-cdn.alpinelinux.org/alpine/v{_WS_ALPINE_VER}/main "
+            f"-X https://dl-cdn.alpinelinux.org/alpine/v{_WS_ALPINE_VER}/community "
+            "musl-dev gcc g++ linux-headers " + " ".join(_WS_LIBS),
+            _ws_build_deps(f"{_WS_SYSROOT}/usr", "arm", _WS_ARM_TC),
+            # Cross builds can't run the bundled lemon; wireshark then looks
+            # for a system one with its template in /usr/share/lemon.
+            "gcc -O2 -w -o /usr/local/bin/lemon tools/lemon/lemon.c",
+            "mkdir -p /usr/share/lemon && cp tools/lemon/lempar.c /usr/share/lemon/",
+            f"export PKG_CONFIG_SYSROOT_DIR={_WS_SYSROOT} "
+            f"PKG_CONFIG_LIBDIR={_WS_SYSROOT}/usr/lib/pkgconfig:{_WS_SYSROOT}/usr/share/pkgconfig",
+            _ws_cmake("build-arm", _WS_ARM_TC),
+            "cmake --build build-arm",
+            _ws_collect("build-arm", "/tmp/out-arm")],
+        experimental=True, arm=True,
     ),
     "zmap": dict(
         lang="c", slug="zmap/zmap", tag_prefix="v",

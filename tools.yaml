@@ -804,15 +804,16 @@ tools:
     arm_outputs: [wg-go]
     test: "--version"
   - name: wireshark
-    version: "2.6.17"
-    enabled: false
+    version: "5.0.0"
     check:
       type: url
       url: https://www.wireshark.org/download/src/
       pattern: 'wireshark-(\d+\.\d+\.\d+(?:\.\d+)?)\.tar\.xz'
     lang: cxx
-    outputs: [tshark, dumpcap, editcap, mergecap, capinfos, captype, rawshark, text2pcap, randpkt, reordercap, sharkd, dftest, tfshark]
-    test: "--version"
+    outputs: [tshark, dumpcap, editcap, mergecap, capinfos, captype, text2pcap, randpkt, reordercap]
+    arm_outputs: same
+    # --version alone never loads a dissector; decode one ICMP echo instead
+    test_cmd: "cd /tmp && printf '0000 ff ff ff ff ff ff 00 11 22 33 44 55 08 00 45 00\n0010 00 1c 00 01 00 00 40 01 f9 8d c0 a8 00 01 c0 a8\n0020 00 02 08 00 f7 ff 00 00 00 00\n' > p.txt && /out/x64/text2pcap p.txt p.pcap && /out/x64/tshark -r p.pcap | grep -q 'Echo (ping) request' && /out/x64/dumpcap --version >/dev/null && /out/x64/capinfos -c p.pcap >/dev/null"
     experimental: true
   - name: xsv
     version: "0.13.0"
