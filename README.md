@@ -113,7 +113,7 @@ The categories are AI-generated so expect mistakes.
 | [ugrep](//github.com/Genivia/ugrep)                  | 7.8.5        | `ugrep`        | Search, CLI             | `47d06229d35fb92fdca3748c55de8c2cf6ee595c73d8c7998796c21ffff08af6` |
 | [vi](//github.com/johnsonjh/OpenVi)                  | 8.0.34       | `vi`           | Editor, Text            | `12da9503aa9f95b4f98670e52b53922daafef98669099feb13ae45c022399bd1` |
 | [vim](//www.vim.org/)                                | 9.2.1434     | `vim`          | Editor, Text            | `344491fc0ae118eb9f11b6ceb9229b61d81d45ef06cd10bac250e379b505a553` |
-| [Wireshark](x64/wireshark/README.md)                 | 2.6.17       | `wireshark/*`  | Networking, Sniffing    | `e491d43f621277ecd7a115c48f28ef7a4a2bfff44a9faca19e1ad28372acdb86` |
+| [Wireshark](x64/wireshark/README.md)                 | 5.0.0        | `wireshark/*`  | Networking, Sniffing    | `2dc189fd1ecd7d5ba688012a98f6a7b2dd0ab7cd34703ec4f10d994eaae381ef` |
 | [wireguard](//github.com/WireGuard/wireguard-tools)  | 1.0.20260223 | `wg`           | VPN, Networking         | `8eb26b0a4d94e1f7c257ac98a5d439a73d27d840c18c7d2c8a23dd9a1f4fb062` |
 | [wireguard-go](//github.com/WireGuard/wireguard-go)  | 0.0.20250522 | `wg-go`        | VPN, Networking         | `daca6f2119894cadab8a16a86ffcc021356a2f153339841b85e2818bb43c4b91` |
 | [xsv](//github.com/BurntSushi/xsv)                   | 0.13.0       | `xsv`          | CSV, CLI                | `34d6dcf865e5e14c8b0c1d32f05cb1a6874750d4fd470d4069f94755968b9096` |
@@ -195,6 +195,7 @@ The categories are AI-generated so expect mistakes.
 | [termsvg](//github.com/MrMarble/termsvg)         | 0.13.0     | `termsvg`     | SVG, CLI               | `47cf4d4835816018ae35af4ef806dd89a1b1ebe8110ec0a2c6dcc19b86031268` |
 | [tiny](//github.com/osa1/tiny)                   | 0.13.0     | `tiny`       | IRC, Chat              | `47c41daf553e2de616398fbccce32888d44c57074ddf410821fc94c40080e09a` |
 | [wg-go](//github.com/WireGuard/wireguard-go)     | 0.0.20250522 | `wg-go`      | VPN, Networking        | `e78d882e8b416ca2137ab3dfeb195de4d3e4af041faee51ce9e4be83e2e902be` |
+| [Wireshark](x64/wireshark/README.md)             | 5.0.0      | `wireshark/*` | Networking, Sniffing   | `5ebac945c505d30e807df809578368ef97dad071556e714e1e81bc105db78200` |
 | [xxd](//linux.die.net/man/1/xxd)                 | 9.2.1434   | `xxd`        | Hex, CLI               | `860dee26eb6e740fb1b021e2f3baf2285e438943f3ac8379522f802f07992306` |
 | [yq](//github.com/mikefarah/yq)                  | 4.54.3     | `yq`         | YAML, CLI              | `93059496674010f3e5516ae16866adef4f0c4ee59963131730a3cd107809ca33` |
 
