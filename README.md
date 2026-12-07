@@ -10,11 +10,11 @@ The categories are AI-generated so expect mistakes.
 
 | Software                                             | Version      | Filename       | Category                | SHA256                                                             |
 | ---------------------------------------------------- | ------------ | -------------- | ----------------------- | ------------------------------------------------------------------ |
-| [3proxy](//github.com/z3APA3A/3proxy)                | 1.0.4        | `3proxy`       | Proxy, Networking       | `7609e8b2a47b90492b57ad0ab4aa01733f653af34d6dff50ee8c7f34fba0b6a7` |
+| [3proxy](//github.com/z3APA3A/3proxy)                | 1.0.5        | `3proxy`       | Proxy, Networking       | `9933fafc5ee4e9d633ca9b73bcdc82bea5a0cb1b907df10c0b4bf768bd1d93a4` |
 | [amicontained](//github.com/genuinetools/)           | 0.4.9        | `amicontained` | Security, Container     | `8fa7a4ce7bcf3183dd7bc5a52d861ce3d492bb55fdf87068ec2e28f639b07b7e` |
 | [amass](//github.com/OWASP/Amass)                    | 5.1.3        | `amass`        | Recon, Security         | `f19818282a53698de30030f741ae7c85698e57af112e37469dbf3cedc1f1140d` |
 | [atop](//github.com/Atoptool/atop)                   | 2.13.0       | `atop`         | Monitoring, System      | `5ada1b107ac160418d2b1964781a448e3382b0ae17954a778b96f8bdf84eeede` |
-| [avml](//github.com/microsoft/avml)                  | 0.21.0       | `avml`         | Forensics, Memory       | `8c78848903675556e9f40a7bcc2a7bcd1639b6ad06e2db33b812bdf29990bcbe` |
+| [avml](//github.com/microsoft/avml)                  | 0.22.0       | `avml`         | Forensics, Memory       | `76e91d22350664d6aafc7022027e4a2358a3d39c686f98e12b232a87337d6f5a` |
 | [Bandwhich](//github.com/imsnif/bandwhich)           | 0.23.1       | `bandwhich`    | Monitoring, Networking  | `a3291a988faa842187a2f250cc058af889f8be98a6952850bff875a5ea7ee73e` |
 | [bbe](https://sourceforge.net/projects/bbe-)         | 0.2.2        | `bbe`          | Editor, Binary          | `89971b77f088c224e8ed0e8abb75784aa8e450192f2072eeb9aa2fb0fee5ff76` |
 | [Bed](//github.com/itchyny/bed)                      | 0.2.9        | `bed`          | Editor, Binary          | `d0fe6cd894a3b1f5d8becc7a073e3719babbfe1b189f7b644acdb8355226d58a` |
@@ -33,7 +33,7 @@ The categories are AI-generated so expect mistakes.
 | [Dropbear](x64/dropbear/README.md)                   | 2026.94 | `dropbear/*`   | SSH, Server             | `7ddb244dedc4f33367b8702cf460d2f61fe3ab9d7bd330ed4e3cecd1582232c7` |
 | [Dead Simple VPN](//github.com/jedisct1/dsvpn)       | 1.0.0        | `dsvpn`        | VPN, Networking         | `4a1aaf603af1566fbc9395a96baa9f735352707df99ba3dedd032639117625b3` |
 | [es-dump](//github.com/mosajjal/go-exp)              | 1.0.7 | `es-dump`      | Elasticsearch, Data     | `a514eaea4ba97f7a65dc8000cf4be967026336aa77f02202689ee9ca655f5f24` |
-| [evtx](//github.com/omerbenamram/evtx)               | 0.15.1       | `evtx`         | Forensics, Logs         | `24da22aaf7b0433c9525169c1f7358a9c9697e2cd613a252d13005c5afe0cb86` |
+| [evtx](//github.com/omerbenamram/evtx)               | 0.16.1       | `evtx`         | Forensics, Logs         | `8c1ed4a606e2fa2b8a8557e118ef8517b0e2e9607835f9d550cd049febc0d731` |
 | [fd](//github.com/sharkdp/fd)                        | 10.5.2       | `fd`           | Search, CLI             | `fb2e12f61cf0f16b3457365a4aacdb7b6eca8ca1b39c15a27b34db42f01521f8` |
 | [fq](//github.com/wader/fq)                          | 0.18.0       | `fq`           | JSON, CLI               | `c1545350fd1837e2cce11dba1961874f46c74f271217d9695ff75f114f248de8` |
 | [ffuf](//github.com/ffuf/ffuf)                       | 2.3.0        | `ffuf`         | Fuzzing, Web            | `4bfdc83c73667397b247faac59b7eea31710d2f693edeeaa82be7381b6212821` |
@@ -53,7 +53,7 @@ The categories are AI-generated so expect mistakes.
 | [Htop](//hisham.hm/htop/)                            | 3.5.3        | `htop`         | Monitoring, System      | `34794d1fadaf05a2e011a8dec4a9061753b266a6744312bca198889d402d205c` |
 | [httpdump](//github.com/hsiafan/httpdump)            | 49c42ed      | `httpdump`     | HTTP, Debugging         | `f07fca90367bbce2fb5e18a2f1825610254f9ceab004b5ed1d74a88995e03fb3` |
 | [httptunnel](//www.gnu.org/software/httptunnel/)     | 3.3          | `httptunnel-*` | Tunneling, Networking   | `df200c537ea49202358ca48bad15ab8a1f18ddf2575b953ccdf0d0912763571f` |
-| [httpx](//github.com/projectdiscovery/httpx)         | 1.12.0       | `httpx`        | HTTP, Recon             | `fa8c229b80bdca41187f3738869d0692e2002f224c3b6e20f33d9326aa136fae` |
+| [httpx](//github.com/projectdiscovery/httpx)         | 1.13.1       | `httpx`        | HTTP, Recon             | `043da6095367dc3096408caa08a64d94815e925b926eb8741456bfcf120a94b1` |
 | [hex](//github.com/sitkevij/hex)                     | 0.7.1        | `hex`          | Editor, Binary          | `e1bedd5b2e1aa322e3fa59198d99ee903b7b4bb7a2811ef36ac45e4fb95297b9` |
 | [ICMP Tunnel](//github.com/DhavalKapil/icmptunnel)   | 1.0.0        | `icmptunnel`   | Tunneling, Networking   | `afca950d36a3afda4c9e59ed4cf3341449f3c1dd0be179f18d675d5735dbaa53` |
 | [inlets](//github.com/inlets/inlets)                 | 3.0          | `inlets`       | Proxy, Tunneling        | `621f2c358146717b6ef21192fefee0be2eacccc64681bfbd65556bb51d58fc39` |
@@ -64,7 +64,7 @@ The categories are AI-generated so expect mistakes.
 | [jq](//github.com/stedolan/jq)                       | 1.8.2        | `jq`           | JSON, CLI               | `1f6030e4a1be2290db0857c1f404b5b455886d0e2ecd6b5694e60d800e2a608f` |
 | [Kibi](//github.com/ilai-deutel/kibi)                | 0.3.3        | `kibi`         | Editor, Text            | `a21a89293b42ace8f851ee1afdf43b6e3fd52df90ccf422ad1ff9b10f3829ecc` |
 | [kmon](//github.com/orhun/kmon)                      | 1.7.1        | `kmon`         | Kernel, Monitoring      | `af98383bdfe37e5413491f0a29079b40b628310790aa6de456a67c2e382253bd` |
-| [lazygit](//github.com/jesseduffield/lazygit)        | 0.66.3       | `lazygit`      | Git, CLI                | `aac3ab45c15cf2218b8ba9731418a772f8d97a03ba43614ffe15fcb4e83c249c` |
+| [lazygit](//github.com/jesseduffield/lazygit)        | 0.67.0       | `lazygit`      | Git, CLI                | `21b0fc8889bca7367bda9abd9ef02b4a1c4a051e43fcd1c35da5f12a08a8dbcf` |
 | [lnav](//github.com/tstack/lnav)                     | 0.14.1       | `lnav`         | Logs, Viewer            | `83d518afd7573bfad654a0131e471ec5fae2dcbb7095849b658040942ac99a09` |
 | [logtop](//github.com/JulienPalard/logtop)           | a0935ab      | `logtop`       | Logs, Monitoring        | `6401ef31a57e3234bd3dac63403636c0d8e41b428948b90f42f0d8f518b30e10` |
 | [massren](//github.com/laurent22/massren)            | 1.5.7        | `massren`      | Rename, CLI             | `b86f956ec83b877b17dce62d2d6a1c2c458eb21cf2ef83cc09cbfbb6db030d5a` |
@@ -93,7 +93,7 @@ The categories are AI-generated so expect mistakes.
 | [redir](//github.com/troglobit/redir)                | 3.3          | `redir`        | Networking, Proxy       | `488b759c62a5ac09c452ec91e91fa5b4751bf46f18583c3f6ace62f78217a699` |
 | [rg](//github.com/BurntSushi/ripgrep)                | 16.0.0       | `rg`           | Search, CLI             | `74c39d4ddf444ad1ca991fb36fc7c8b047c904aba8d6e36a84574ed336e3ce46` |
 | [sd](//github.com/chmln/sd)                          | 1.1.0        | `sd`           | CLI, Replace            | `d66ea7a08b2b1b39ceff783964465306d29c07212f30e64bc6f2296da26bc172` |
-| [singbox](//github.com/SagerNet/sing-box)            | 1.14.6       | `singbox`      | Proxy, VPN              | `02b4cb5a9369abd7e5c7aae164135314be7f435a061629ccb1a74270518b19d4` |
+| [singbox](//github.com/SagerNet/sing-box)            | 1.14.8       | `singbox`      | Proxy, VPN              | `6066373cacec2400956c88fba85530f38aef0a3fd28be7119da66b5cc881edc0` |
 | [Socat](http://www.dest-unreach.org/socat/)          | 1.8.1.3      | `socat`        | Networking, Proxy       | `b45aa7bc33dd150419f809d62569eb4205a23cabfb159bf51c85d95f993a73bf` |
 | [spp](//github.com/esrrhs/spp/)                      | 0.15.0       | `spp`          | Proxy, Networking       | `770a968af26ef97ca29861050e337c623072957e1c3176182b96c424ba5a4749` |
 | [sshx](//github.com/ekzhang/sshx/)                   | 0.4.1        | `sshx/server`  | SSH, Server             | `bdadaaa10e40d0043faf46730e0db3527939c948966c55a2684a2aa5edb04a39` |
@@ -108,16 +108,16 @@ The categories are AI-generated so expect mistakes.
 | [termsvg](//github.com/MrMarble/termsvg)             | 0.13.0       | `termsvg`       | SVG, CLI                | `fd864a90619a48830f84deb6a04b449d36534cf2fc98722497e8900ba8de6b5e` |
 | [tiny](//github.com/osa1/tiny)                       | 0.13.0       | `tiny`         | IRC, Chat               | `cc13fa4b6be8fca8918a23ffe9bb8bc6b133797bfa7b55adb70dc7102af4e49d` |
 | [tinyproxy](//github.com/tinyproxy/tinyproxy)        | 1.11.3       | `tinyproxy`    | Proxy, Networking       | `b5951e272eb52282158dd564bcf58ea8f4048661a42338f0561aa7ef94fb9df5` |
-| [tor](x64/tor/README.md)                             | 0.4.9.17     | `tor/*`        | Tor, Privacy            | `eabdab70dd44b52b351df7156d24287097776f8f841d437b4689e287785d7e1e` |
+| [tor](x64/tor/README.md)                             | 0.4.9.18     | `tor/*`        | Tor, Privacy            | `4f9582dbd0ed4a30741f88be516bf66bfcfa8762767dee9f9dabdfd5abbcc672` |
 | [tmux](//github.com/tmux/tmux)                       | 3.8  | `tmux`         | Terminal, Multiplexer   | `644a45aeb65e6c736b7f5844f8b775f917cb9fda319e5ad493abcfe4e90caa3f` |
 | [ugrep](//github.com/Genivia/ugrep)                  | 7.8.5        | `ugrep`        | Search, CLI             | `47d06229d35fb92fdca3748c55de8c2cf6ee595c73d8c7998796c21ffff08af6` |
 | [vi](//github.com/johnsonjh/OpenVi)                  | 8.0.34       | `vi`           | Editor, Text            | `12da9503aa9f95b4f98670e52b53922daafef98669099feb13ae45c022399bd1` |
-| [vim](//www.vim.org/)                                | 9.2.1434     | `vim`          | Editor, Text            | `344491fc0ae118eb9f11b6ceb9229b61d81d45ef06cd10bac250e379b505a553` |
+| [vim](//www.vim.org/)                                | 9.2.1479     | `vim`          | Editor, Text            | `0caa298078c3ed24fc75468ca54bebed65a34830af66109ae6e4c81eea3a9bb4` |
 | [Wireshark](x64/wireshark/README.md)                 | 5.0.0        | `wireshark/*`  | Networking, Sniffing    | `2dc189fd1ecd7d5ba688012a98f6a7b2dd0ab7cd34703ec4f10d994eaae381ef` |
 | [wireguard](//github.com/WireGuard/wireguard-tools)  | 1.0.20260223 | `wg`           | VPN, Networking         | `8eb26b0a4d94e1f7c257ac98a5d439a73d27d840c18c7d2c8a23dd9a1f4fb062` |
 | [wireguard-go](//github.com/WireGuard/wireguard-go)  | 0.0.20250522 | `wg-go`        | VPN, Networking         | `daca6f2119894cadab8a16a86ffcc021356a2f153339841b85e2818bb43c4b91` |
 | [xsv](//github.com/BurntSushi/xsv)                   | 0.13.0       | `xsv`          | CSV, CLI                | `34d6dcf865e5e14c8b0c1d32f05cb1a6874750d4fd470d4069f94755968b9096` |
-| [xxd](//linux.die.net/man/1/xxd)                     | 9.2.1434     | `xxd`          | Hex, CLI                | `ef177642314f82c6a261ea75cfd60ff53027a507bd965287061ebe3a315b236d` |
+| [xxd](//linux.die.net/man/1/xxd)                     | 9.2.1479     | `xxd`          | Hex, CLI                | `ef177642314f82c6a261ea75cfd60ff53027a507bd965287061ebe3a315b236d` |
 | [yq](//github.com/mikefarah/yq)                      | 4.54.3       | `yq`           | YAML, CLI               | `80a0ccb4f2862147e8fec49056056794c5dd13326a3f7643a8d26193813cf35e` |
 | [zenith](//github.com/bvaisvil/zenith)               | 0.12.0       | `zenith`       | Monitoring, System      | `38ca3f72cd3c67301e463fb7bd7bd3ece50aaa0879d560768051a5ae4342d886` |
 | [zellij](//github.com/zellij-org/zellij)             | 0.46.1       | `zellij`       | Terminal, Multiplexer   | `3d508940766133808165788d4903b8df3c4d24d0f5e6571462c462880da49ae1` |
@@ -127,7 +127,7 @@ The categories are AI-generated so expect mistakes.
 
 | Software                                         | Version    | Filename     | Category               | SHA256                                                              |
 | ------------------------------------------------ | ---------- | ------------ | ---------------------- | ------------------------------------------------------------------- |
-| [3proxy](//github.com/z3APA3A/3proxy)            | 1.0.4      | `3proxy`     | Proxy, Networking      | `850b669bcdf2afdf7b35d0f29e50241f089728460a3857c3ea2644fefc32a2f6` |
+| [3proxy](//github.com/z3APA3A/3proxy)            | 1.0.5      | `3proxy`     | Proxy, Networking      | `dc2e4fedc24a0ee412ce163bc9274c939eb25dc03b2777053b8df1a4d4aca6b2` |
 | [amass](//github.com/OWASP/Amass)                | 5.1.3      | `amass`      | Recon, Security        | `0d2c9838f95997d501a376766aa7be578ebc8e1d4668737b285fc5ba0145721b` |
 | [Bandwhich](//github.com/imsnif/bandwhich)       | 0.23.1     | `bandwhich`  | Monitoring, Networking | `d0962f3c4de9813473eee15ec8a70ba44943294b055927cb6615245e2c5a6705` |
 | [Bed](//github.com/itchyny/bed)                  | 0.2.9      | `bed`        | Editor, Binary         | `c73b40b9cc96e4ae3fc41fd7be3a8e83ec1a1924995a0fbfac6c9b5d3c81eb20` |
@@ -160,7 +160,7 @@ The categories are AI-generated so expect mistakes.
 | [gron](//github.com/tomnomnom/gron)              | 0.7.1      | `gron`       | JSON, CLI              | `d1e9dc2924b114f434a56fe6dde951e04c78b8e49a3b158dbe6ee765d83c0811` |
 | [gum](//github.com/charmbracelet/gum)            | 2.0.2      | `gum`        | CLI, UI                | `20e328b61484419344cef2d6d2430bdb592fd043196c000e37d112eb397df64d` |
 | [hex](//github.com/sitkevij/hex)                 | 0.7.1      | `hex`        | Editor, Binary         | `6ae93017a3fd225bdca0b72f3b9a34f6af0f8acaf4834d1a12a95142a0356c4e` |
-| [httpx](//github.com/projectdiscovery/httpx)     | 1.12.0     | `httpx`      | HTTP, Recon            | `e25e4866de61eb59488afd601ab2c5c69422eb5ae42279ca102c7a264245002d` |
+| [httpx](//github.com/projectdiscovery/httpx)     | 1.13.1     | `httpx`      | HTTP, Recon            | `cfa2cb78009e1ff0a9af4ecfd7454b6d4f639838456eef3c864340ee3d40e787` |
 | [ICMP Tunnel](//github.com/DhavalKapil/icmptunnel) | 1.0.0      | `icmptunnel` | Tunneling, Networking  | `4ab29004f20b6a1dd16f5a4748d5bbe4dc7d006a63323254af046503dc10a85a` |
 | [inlets](//github.com/inlets/inlets)             | 3.0        | `inlets`     | Proxy, Tunneling       | `5df047d1fbd1daaea0719df7bb124af16a812fb0ccc4769950baa139cf2defee` |
 | [IOPing](//github.com/koct9i/ioping)             | 1.3        | `ioping`     | Disk, Benchmark        | `4b52ee23bf4486a687d9cd3f3f24967b03fb73817656298ec78dd8df35e2e76e` |
@@ -168,7 +168,7 @@ The categories are AI-generated so expect mistakes.
 | [jq](//github.com/stedolan/jq)                   | 1.8.2      | `jq`         | JSON, CLI              | `4117164bab179d6cfe6547a6191a8f583212e7f62ff9b98973feb3bd3d03e998` |
 | [Kibi](//github.com/ilai-deutel/kibi)            | 0.3.3      | `kibi`       | Editor, Text           | `ce5ebbc1eee6181b1e7734ba9ee9b6f56fc99c75760fb57b42ec54ffb026626e` |
 | [kmon](//github.com/orhun/kmon)                  | 1.7.1      | `kmon`       | Kernel, Monitoring     | `e2e5f5e01e41b628436a412da89aaf66d3ad76b1c4ee51284decfc280420b958` |
-| [lazygit](//github.com/jesseduffield/lazygit)    | 0.66.3     | `lazygit`    | Git, CLI               | `b1bba8e61b08be8c047075b98addfe14b6b3040a0c720a8fd7ddcedc154734bf` |
+| [lazygit](//github.com/jesseduffield/lazygit)    | 0.67.0     | `lazygit`    | Git, CLI               | `e9a49f1376757aea66c100d1a6bde0e0345e63644c22ca9224ddaf78c7b47a15` |
 | [massren](//github.com/laurent22/massren)        | 1.5.7      | `massren`    | Rename, CLI            | `3d2a68884b0d3ed8e59e976ce7aaef7ad90013941fa5af9b92410e9c75f846e5` |
 | [memcached-util](//github.com/me-io/memcached-util) | 0.0.1      | `memcd-util` | Cache, Utilities       | `da6f1446e0435b77cc5474e42f1740d60a8aa390e86118f325d617f3c9dec694` |
 | [merino](//github.com/ajmwagar/merino)           | 0.1.3      | `merino`     | Proxy, Networking      | `5ad7584aa14b619ee09bb3ff6c81789248558ff7f38c0839ffb6601befd64acc` |
@@ -184,7 +184,7 @@ The categories are AI-generated so expect mistakes.
 | [q](//github.com/natesales/q)                    | 0.19.12    | `q`          | DNS, CLI               | `49b2fdd048af29a0bab3d6d50184a54c1796a57e9544b2d02141b6149fb516dc` |
 | [rargs](//github.com/lotabout/rargs)             | 0.3.0      | `rargs`      | CLI, Utilities         | `c22ef7509ae5382ceea91474ae5c84b6e6569b5c6159bdcab4c1c52124d2d6f6` |
 | [sd](//github.com/chmln/sd)                      | 1.1.0      | `sd`         | CLI, Replace           | `faeb7572d50c987dde96f7d53e35e473acb1e5196625efedef01a0ee7979e449` |
-| [singbox](//github.com/SagerNet/sing-box)        | 1.14.6     | `singbox`    | Proxy, VPN             | `ce83e0712dab6a85196e1f7f8c247a7f64c5b0e16cb74f6b54c779b2bb764d53` |
+| [singbox](//github.com/SagerNet/sing-box)        | 1.14.8     | `singbox`    | Proxy, VPN             | `a00004dd2342adcf1c8d4d16457c7440b240b3066a544ef27ce2c27c48dcc1c4` |
 | [sniproxy](//github.com/mosajjal/sniproxy)       | 2.4.2      | `sniproxy`   | Proxy, Networking      | `0bdf890b2b5265245f5100e906f373c1a18a959ed34aa646d7f470e7eb999883` |
 | [spp](//github.com/esrrhs/spp/)                  | 0.15.0     | `spp`        | Proxy, Networking      | `1fe6905b5dd7bc96ebefc5bb9abd3a07bca5e67c44703e56032e21a28b805329` |
 | [superfile](//github.com/MHNightCat/superfile)   | 1.6.1      | `superfile`  | Files, CLI             | `bc7f26bfcd873e35609ce8dc4df42146810ac0bb53a4c36e25f47653153719f3` |
@@ -196,7 +196,7 @@ The categories are AI-generated so expect mistakes.
 | [tiny](//github.com/osa1/tiny)                   | 0.13.0     | `tiny`       | IRC, Chat              | `47c41daf553e2de616398fbccce32888d44c57074ddf410821fc94c40080e09a` |
 | [wg-go](//github.com/WireGuard/wireguard-go)     | 0.0.20250522 | `wg-go`      | VPN, Networking        | `e78d882e8b416ca2137ab3dfeb195de4d3e4af041faee51ce9e4be83e2e902be` |
 | [Wireshark](x64/wireshark/README.md)             | 5.0.0      | `wireshark/*` | Networking, Sniffing   | `5ebac945c505d30e807df809578368ef97dad071556e714e1e81bc105db78200` |
-| [xxd](//linux.die.net/man/1/xxd)                 | 9.2.1434   | `xxd`        | Hex, CLI               | `860dee26eb6e740fb1b021e2f3baf2285e438943f3ac8379522f802f07992306` |
+| [xxd](//linux.die.net/man/1/xxd)                 | 9.2.1479   | `xxd`        | Hex, CLI               | `860dee26eb6e740fb1b021e2f3baf2285e438943f3ac8379522f802f07992306` |
 | [yq](//github.com/mikefarah/yq)                  | 4.54.3     | `yq`         | YAML, CLI              | `93059496674010f3e5516ae16866adef4f0c4ee59963131730a3cd107809ca33` |
 
 # Shortened URL
