@@ -42,7 +42,7 @@
 tools:
   # ---------------------------------------------------------------- Go ------
   - name: 3proxy
-    version: "1.0.5"
+    version: "1.0.6"
     check: {type: github-tag, slug: 3proxy/3proxy}
     lang: c
     outputs: [3proxy]
@@ -275,7 +275,7 @@ tools:
     arm_outputs: same
     test: "--version"
   - name: gojq
-    version: "0.12.20"
+    version: "0.12.21"
     check: {type: github-release, slug: itchyny/gojq}
     lang: go
     outputs: [gojq]
@@ -481,7 +481,7 @@ tools:
     outputs: [mylg]
     test: "-h"
   - name: nano
-    version: "9.3"
+    version: "9.4"
     check:
       type: url
       url: https://www.nano-editor.org/dist/
@@ -637,14 +637,14 @@ tools:
     arm_outputs: same
     test_cmd: "/out/x64/sd --version"
   - name: singbox
-    version: "1.14.9"
+    version: "1.14.10"
     check: {type: github-tag, slug: SagerNet/sing-box, prefix: v}
     lang: go
     outputs: [singbox]
     arm_outputs: [singbox]
     test: "version"
   - name: sniproxy
-    version: "2.4.2"
+    version: "2.5.0"
     check: {type: github-release, slug: mosajjal/sniproxy}
     lang: go
     outputs: [sniproxy]
@@ -673,7 +673,7 @@ tools:
     outputs: [sshx, sshx-server]
     test: "--help"
   - name: sslh
-    version: "2.3.1"
+    version: "2.3.2"
     check: {type: github-tag, slug: yrutschle/sslh, prefix: v}
     lang: c
     outputs: [sslh]
@@ -693,7 +693,7 @@ tools:
     arm_outputs: [strace]
     test: "-V"
   - name: suricata
-    version: "8.0.8"
+    version: "8.0.9"
     check:
       type: url
       url: https://www.openinfosecfoundation.org/download/
@@ -784,7 +784,7 @@ tools:
     test_cmd: "/out/x64/vi -h 2>&1 | grep -qi 'usage\\|vi'"
     experimental: true
   - name: vim
-    version: "9.2.1520"
+    version: "9.2.1563"
     check: {type: github-tag, slug: vim/vim, pattern: '^v(\d+)\.(\d+)\.(\d+)$'}
     lang: c
     outputs: [vim]
@@ -804,7 +804,7 @@ tools:
     arm_outputs: [wg-go]
     test: "--version"
   - name: wireshark
-    version: "5.0.0"
+    version: "5.0.1"
     check:
       type: url
       url: https://www.wireshark.org/download/src/
@@ -822,7 +822,7 @@ tools:
     outputs: [xsv]
     test: "--version"
   - name: xxd
-    version: "9.2.1520"
+    version: "9.2.1563"
     check: {type: github-tag, slug: vim/vim, pattern: '^v(\d+\.\d+\.\d{4})$'}
     lang: c
     outputs: [xxd]
